@@ -1,9 +1,43 @@
 export const SUPPORTED_STABLECOINS = [
-  { symbol: 'USDC', name: 'USD Coin', decimals: 6 },
-  { symbol: 'USDT', name: 'Tether USD', decimals: 6 },
-  { symbol: 'DAI', name: 'Dai Stablecoin', decimals: 18 },
-  { symbol: 'USDbC', name: 'USD Base Coin', decimals: 6 },
+  { 
+    symbol: 'USDC', 
+    name: 'USD Coin', 
+    decimals: 6,
+    address: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', // USDC on Base
+    chainId: 8453 // Base
+  },
+  { 
+    symbol: 'USDT', 
+    name: 'Tether USD', 
+    decimals: 6,
+    address: '0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2', // USDT on Base
+    chainId: 8453
+  },
+  { 
+    symbol: 'DAI', 
+    name: 'Dai Stablecoin', 
+    decimals: 18,
+    address: '0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb', // DAI on Base
+    chainId: 8453
+  },
+  { 
+    symbol: 'USDbC', 
+    name: 'USD Base Coin', 
+    decimals: 6,
+    address: '0xd9aAEc86B65D86f6A7B5B1b0c42FFA531710b6CA', // USDbC on Base
+    chainId: 8453
+  },
 ];
+
+// Payment Configuration
+export const PAYMENT_CONFIG = {
+  USDC_ADDRESS: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+  BASE_CHAIN_ID: 8453,
+  MIN_PAYMENT_AMOUNT: 0.01,
+  MAX_PAYMENT_AMOUNT: 10000,
+  CONFIRMATION_BLOCKS: 1,
+  TRANSACTION_TIMEOUT: 60000, // 60 seconds
+};
 
 export const SUPPORTED_PROTOCOLS = [
   {

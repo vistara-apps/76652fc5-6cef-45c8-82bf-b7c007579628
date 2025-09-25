@@ -10,6 +10,7 @@ import { NotificationCard } from './components/NotificationCard';
 import { RebalanceButton } from './components/RebalanceButton';
 import { PortfolioChart } from './components/PortfolioChart';
 import { YieldBar } from './components/YieldBar';
+import { PaymentTestCard } from './components/PaymentTestCard';
 import { 
   TrendingUp, 
   Wallet as WalletIcon, 
@@ -39,7 +40,7 @@ export default function Dashboard() {
       type: 'rebalance_complete' as const,
       condition: 'Automated rebalancing completed',
       timestamp: new Date(),
-      status: 'unread' as const,
+      status: 'read' as const,
       severity: 'low' as const,
       message: 'Successfully optimized your stablecoin allocation for maximum yield.',
     };
@@ -194,6 +195,8 @@ export default function Dashboard() {
                 <RebalanceButton 
                   onRebalance={handleRebalance}
                   disabled={isRebalancing}
+                  requiresPayment={true}
+                  paymentAmount="5.00"
                 />
                 <button className="btn-secondary w-full">
                   View Performance
@@ -227,6 +230,9 @@ export default function Dashboard() {
                 </p>
               </div>
             </div>
+
+            {/* Payment Testing */}
+            <PaymentTestCard />
 
             {/* Recent Alerts */}
             <div>
